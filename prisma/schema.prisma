@@ -1,0 +1,54 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Status {
+  ACTIVE
+  INACTIVE
+}
+
+enum ClientRole {
+  ADMIN
+  USER
+}
+
+enum ReportFrequency {
+  DAILY
+  WEEKLY
+  MONTHLY
+}
+
+enum EventStatus {
+  OPEN
+  CLOSED
+}
+
+enum ResolutionStatus {
+  PENDING
+  RESOLVED
+}
+
+enum UserRole {
+  ADMIN
+  USER
+}
+
+model Settings {
+  id Int @id @default(autoincrement())
+}
+
+model Client {
+  id Int @id @default(autoincrement())
+}
+
+model Category {
+  id Int @id @default(autoincrement())
+}
+
+model PreEventCapture {
+  id Int @id @default(autoincrement())
+}

@@ -1,0 +1,31 @@
+import * as Joi from 'joi';
+
+export const validationSchema = Joi.object({
+  NODE_ENV: Joi.string().valid(
+    'development',
+    'production',
+    'staging',
+    'localhost',
+  ),
+  APP_PORT: Joi.number().required(),
+  KAFKA_BROKER: Joi.string().required(),
+  DATABASE_USER: Joi.string().required(),
+  DATABASE_PASSWORD: Joi.string().required(),
+  DATABASE_HOST: Joi.string().required(),
+  DATABASE_NAME: Joi.string().required(),
+  DATABASE_PORT: Joi.number().required(),
+  DATABASE_SCHEMA: Joi.string().required(),
+  DATABASE_URL: Joi.string().required(),
+  UPLOAD_S3_REGION: Joi.string().required(),
+  UPLOAD_ACCESS_KEY_ID: Joi.string().required(),
+  UPLOAD_ACCESS_KEY_SECRET: Joi.string().required(),
+  UPLOAD_S3_BUCKET_NAME: Joi.string().required(),
+  ELASTICSEARCH_NODE:Joi.string().required(),
+  ELASTICSEARCH_USERNAME:Joi.string().required(),
+  ELASTICSEARCH_PASSWORD:Joi.string().required(),
+  REDIS_HOST: Joi.string().default('localhost'),
+  REDIS_PORT: Joi.number().default(6379),
+ REDIS_PASSWORD: Joi.string().optional().allow(''),
+  REDIS_DB: Joi.number().default(0),
+  REDIS_KEY_PREFIX: Joi.string().default('search:'),
+});
