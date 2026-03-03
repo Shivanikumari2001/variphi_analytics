@@ -22,7 +22,7 @@ export class ConsumerService implements OnApplicationShutdown {
     const consumer = new KafkajsConsumer(
       topics,
       config,
-      this.configService.get('KAFKA_BROKER'),
+      this.configService.get('KAFKA_BROKER','43.205.29.76:9092'),
     );
     await consumer.connect();
     await consumer.consume(onMessage);
